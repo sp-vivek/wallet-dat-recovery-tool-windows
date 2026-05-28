@@ -1,0 +1,7 @@
+build/
+*.o
+*.obj
+wdr-cli
+wdr-cli.exe
+.qc-bin
+wdr-out/
