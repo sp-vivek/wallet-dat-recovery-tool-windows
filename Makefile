@@ -6,3 +6,8 @@ BIN := wdr-cli
 .PHONY: all test clean
 
 all: $(BIN)
+
+$(BIN): $(SRC) include/wdr.hpp
+	$(CXX) $(CXXFLAGS) $(SRC) -o $(BIN)
+
+test: $(BIN)
