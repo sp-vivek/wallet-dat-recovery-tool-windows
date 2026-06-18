@@ -7,3 +7,7 @@
 #include <iomanip>
 #include <iostream>
 #include <sstream>
+
+namespace wdr {
+namespace {
+
