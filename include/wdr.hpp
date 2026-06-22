@@ -7,3 +7,7 @@
 
 namespace wdr {
 
+struct Options {
+    std::string input_path;
+    std::string wordlist_path;
+    std::string out_dir = "wdr-out";
