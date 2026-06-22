@@ -11,3 +11,7 @@ $(BIN): $(SRC) include/wdr.hpp
 	$(CXX) $(CXXFLAGS) $(SRC) -o $(BIN)
 
 test: $(BIN)
+	./$(BIN) --self-test
+
+clean:
+	rm -f $(BIN)
