@@ -24,3 +24,7 @@ constexpr std::array<std::uint32_t, 64> K = {
 inline std::uint32_t rotr(std::uint32_t value, unsigned shift) {
     return (value >> shift) | (value << (32 - shift));
 }
+
+}  // namespace
+
+std::vector<std::uint8_t> read_file(const std::string& path) {
