@@ -15,3 +15,8 @@ void apply_value(wdr::Options& opts, const std::string& flag, const std::string&
     if (flag == "--input") {
         opts.input_path = value;
     } else if (flag == "--wordlist") {
+        opts.wordlist_path = value;
+    } else if (flag == "--out") {
+        opts.out_dir = value;
+    } else if (flag == "--threads") {
+        opts.threads = static_cast<unsigned>(std::strtoul(value.c_str(), nullptr, 10));
