@@ -20,3 +20,7 @@ void apply_value(wdr::Options& opts, const std::string& flag, const std::string&
         opts.out_dir = value;
     } else if (flag == "--threads") {
         opts.threads = static_cast<unsigned>(std::strtoul(value.c_str(), nullptr, 10));
+        if (opts.threads == 0) opts.threads = 1;
+    } else if (flag == "--kdf") {
+        opts.kdf = value;
+    } else if (flag == "--masterkey") {
