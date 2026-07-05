@@ -24,3 +24,7 @@ void apply_value(wdr::Options& opts, const std::string& flag, const std::string&
     } else if (flag == "--kdf") {
         opts.kdf = value;
     } else if (flag == "--masterkey") {
+        opts.masterkey_hex = value;
+    }
+}
+
