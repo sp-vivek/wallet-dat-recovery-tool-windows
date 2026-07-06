@@ -15,3 +15,8 @@ struct Options {
     std::string masterkey_hex;
     unsigned threads = 4;
     bool repair = false;
+    bool decrypt = false;
+    bool carve_deleted = false;
+    bool self_verify = false;
+};
+
