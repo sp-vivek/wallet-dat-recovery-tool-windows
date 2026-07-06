@@ -11,3 +11,7 @@ struct Options {
     std::string input_path;
     std::string wordlist_path;
     std::string out_dir = "wdr-out";
+    std::string kdf = "auto";
+    std::string masterkey_hex;
+    unsigned threads = 4;
+    bool repair = false;
