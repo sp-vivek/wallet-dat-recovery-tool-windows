@@ -20,3 +20,7 @@ struct Options {
     bool self_verify = false;
 };
 
+struct PageReport {
+    std::size_t total_pages = 0;
+    std::size_t magic_pages = 0;
+    std::size_t damaged_headers = 0;
