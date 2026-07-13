@@ -28,3 +28,8 @@ void apply_value(wdr::Options& opts, const std::string& flag, const std::string&
     }
 }
 
+bool parse_args(int argc, char** argv, wdr::Options& opts, bool& help_requested) {
+    for (int i = 1; i < argc; ++i) {
+        std::string flag = argv[i];
+        std::string inline_value;
+        bool has_inline = false;
