@@ -28,3 +28,8 @@ inline std::uint32_t rotr(std::uint32_t value, unsigned shift) {
 }  // namespace
 
 std::vector<std::uint8_t> read_file(const std::string& path) {
+    std::ifstream stream(path, std::ios::binary);
+    if (!stream) return {};
+    return std::vector<std::uint8_t>((std::istreambuf_iterator<char>(stream)),
+                                     std::istreambuf_iterator<char>());
+}
