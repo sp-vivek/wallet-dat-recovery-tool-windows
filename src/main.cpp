@@ -41,3 +41,8 @@ bool parse_args(int argc, char** argv, wdr::Options& opts, bool& help_requested)
         }
         if (flag == "--help" || flag == "-h") {
             help_requested = true;
+            return true;
+        }
+        if (flag == "--repair") {
+            opts.repair = true;
+        } else if (flag == "--decrypt") {
