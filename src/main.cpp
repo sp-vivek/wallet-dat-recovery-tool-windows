@@ -37,3 +37,7 @@ bool parse_args(int argc, char** argv, wdr::Options& opts, bool& help_requested)
         if (eq != std::string::npos && flag.rfind("--", 0) == 0) {
             inline_value = flag.substr(eq + 1);
             flag = flag.substr(0, eq);
+            has_inline = true;
+        }
+        if (flag == "--help" || flag == "-h") {
+            help_requested = true;
