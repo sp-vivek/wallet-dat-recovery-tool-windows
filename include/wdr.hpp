@@ -32,3 +32,8 @@ struct RecoveryReport {
     std::string masterkey_state = "absent";
     std::string self_digest;
     PageReport pages;
+    std::size_t mkey_records = 0;
+    std::size_t ckey_records = 0;
+    std::size_t carved_blocks = 0;
+    std::size_t wordlist_entries = 0;
+    unsigned threads = 1;
