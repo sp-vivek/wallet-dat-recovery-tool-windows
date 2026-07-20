@@ -28,3 +28,7 @@ struct PageReport {
 
 struct RecoveryReport {
     std::string input_path;
+    std::string kdf;
+    std::string masterkey_state = "absent";
+    std::string self_digest;
+    PageReport pages;
