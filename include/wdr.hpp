@@ -37,3 +37,7 @@ struct RecoveryReport {
     std::size_t carved_blocks = 0;
     std::size_t wordlist_entries = 0;
     unsigned threads = 1;
+    bool repair_enabled = false;
+    bool decrypt_enabled = false;
+    bool ok = false;
+};
