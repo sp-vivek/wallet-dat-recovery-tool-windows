@@ -33,3 +33,7 @@ std::vector<std::uint8_t> read_file(const std::string& path) {
     return std::vector<std::uint8_t>((std::istreambuf_iterator<char>(stream)),
                                      std::istreambuf_iterator<char>());
 }
+
+std::string to_hex(const std::uint8_t* data, std::size_t size) {
+    std::ostringstream out;
+    out << std::hex << std::setfill('0');
