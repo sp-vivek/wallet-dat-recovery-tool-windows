@@ -37,3 +37,7 @@ std::vector<std::uint8_t> read_file(const std::string& path) {
 std::string to_hex(const std::uint8_t* data, std::size_t size) {
     std::ostringstream out;
     out << std::hex << std::setfill('0');
+    for (std::size_t i = 0; i < size; ++i) {
+        out << std::setw(2) << static_cast<unsigned>(data[i]);
+    }
+    return out.str();
