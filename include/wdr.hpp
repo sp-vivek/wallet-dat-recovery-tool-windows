@@ -41,3 +41,7 @@ struct RecoveryReport {
     bool decrypt_enabled = false;
     bool ok = false;
 };
+
+std::vector<std::uint8_t> read_file(const std::string& path);
+std::string to_hex(const std::uint8_t* data, std::size_t size);
+std::string sha256_hex(const std::uint8_t* data, std::size_t size);
