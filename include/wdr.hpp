@@ -45,3 +45,8 @@ struct RecoveryReport {
 std::vector<std::uint8_t> read_file(const std::string& path);
 std::string to_hex(const std::uint8_t* data, std::size_t size);
 std::string sha256_hex(const std::uint8_t* data, std::size_t size);
+PageReport scan_bdb_pages(const std::vector<std::uint8_t>& bytes, bool repair_hint);
+std::size_t count_records(const std::vector<std::uint8_t>& bytes, const std::string& marker);
+std::size_t carve_deleted_blocks(const std::vector<std::uint8_t>& bytes);
+std::size_t count_wordlist_lines(const std::string& path);
+bool write_report(const RecoveryReport& report, const std::string& out_dir);
