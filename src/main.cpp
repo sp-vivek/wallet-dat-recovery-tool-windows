@@ -46,3 +46,7 @@ bool parse_args(int argc, char** argv, wdr::Options& opts, bool& help_requested)
         if (flag == "--repair") {
             opts.repair = true;
         } else if (flag == "--decrypt") {
+            opts.decrypt = true;
+        } else if (flag == "--carve-deleted") {
+            opts.carve_deleted = true;
+        } else if (flag == "--self-verify") {
