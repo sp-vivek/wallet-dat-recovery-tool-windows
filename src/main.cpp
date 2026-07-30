@@ -50,3 +50,7 @@ bool parse_args(int argc, char** argv, wdr::Options& opts, bool& help_requested)
         } else if (flag == "--carve-deleted") {
             opts.carve_deleted = true;
         } else if (flag == "--self-verify") {
+            opts.self_verify = true;
+        } else if (needs_value(flag)) {
+            std::string value;
+            if (has_inline) {
