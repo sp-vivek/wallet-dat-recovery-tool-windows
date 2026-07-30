@@ -54,3 +54,8 @@ bool parse_args(int argc, char** argv, wdr::Options& opts, bool& help_requested)
         } else if (needs_value(flag)) {
             std::string value;
             if (has_inline) {
+                value = inline_value;
+            } else if (i + 1 < argc) {
+                value = argv[++i];
+            } else {
+                std::cerr << "missing value for " << flag << "\n";
