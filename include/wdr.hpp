@@ -50,3 +50,7 @@ std::size_t count_records(const std::vector<std::uint8_t>& bytes, const std::str
 std::size_t carve_deleted_blocks(const std::vector<std::uint8_t>& bytes);
 std::size_t count_wordlist_lines(const std::string& path);
 bool write_report(const RecoveryReport& report, const std::string& out_dir);
+int run_self_test();
+void print_help();
+
+}  // namespace wdr
