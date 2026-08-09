@@ -59,3 +59,7 @@ bool parse_args(int argc, char** argv, wdr::Options& opts, bool& help_requested)
                 value = argv[++i];
             } else {
                 std::cerr << "missing value for " << flag << "\n";
+                return false;
+            }
+            apply_value(opts, flag, value);
+        } else {
