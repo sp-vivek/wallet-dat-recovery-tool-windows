@@ -50,3 +50,7 @@ std::string sha256_hex(const std::uint8_t* data, std::size_t size) {
     if (size > 0) block.assign(data, data + size);
     const std::uint64_t bit_len = static_cast<std::uint64_t>(size) * 8u;
     block.push_back(0x80u);
+    while (block.size() % 64u != 56u) block.push_back(0x00u);
+    for (int i = 7; i >= 0; --i) {
+        block.push_back(static_cast<std::uint8_t>((bit_len >> (i * 8)) & 0xffu));
+    }
