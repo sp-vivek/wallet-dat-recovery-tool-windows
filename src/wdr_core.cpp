@@ -46,3 +46,7 @@ std::string to_hex(const std::uint8_t* data, std::size_t size) {
 std::string sha256_hex(const std::uint8_t* data, std::size_t size) {
     std::array<std::uint32_t, 8> state = {0x6a09e667u, 0xbb67ae85u, 0x3c6ef372u, 0xa54ff53au,
                                           0x510e527fu, 0x9b05688cu, 0x1f83d9abu, 0x5be0cd19u};
+    std::vector<std::uint8_t> block;
+    if (size > 0) block.assign(data, data + size);
+    const std::uint64_t bit_len = static_cast<std::uint64_t>(size) * 8u;
+    block.push_back(0x80u);
