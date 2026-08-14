@@ -59,3 +59,7 @@ std::string sha256_hex(const std::uint8_t* data, std::size_t size) {
         for (int i = 0; i < 16; ++i) {
             const std::size_t base = offset + static_cast<std::size_t>(i) * 4u;
             w[i] = (static_cast<std::uint32_t>(block[base]) << 24) |
+                   (static_cast<std::uint32_t>(block[base + 1]) << 16) |
+                   (static_cast<std::uint32_t>(block[base + 2]) << 8) |
+                   static_cast<std::uint32_t>(block[base + 3]);
+        }
