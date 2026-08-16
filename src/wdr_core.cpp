@@ -63,3 +63,8 @@ std::string sha256_hex(const std::uint8_t* data, std::size_t size) {
                    (static_cast<std::uint32_t>(block[base + 2]) << 8) |
                    static_cast<std::uint32_t>(block[base + 3]);
         }
+        for (int i = 16; i < 64; ++i) {
+            const std::uint32_t s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >> 3);
+            const std::uint32_t s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16] + s0 + w[i - 7] + s1;
+        }
