@@ -63,3 +63,7 @@ bool parse_args(int argc, char** argv, wdr::Options& opts, bool& help_requested)
             }
             apply_value(opts, flag, value);
         } else {
+            std::cerr << "unknown option: " << flag << "\n";
+            return false;
+        }
+    }
