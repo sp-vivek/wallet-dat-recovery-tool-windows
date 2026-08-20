@@ -67,3 +67,8 @@ bool parse_args(int argc, char** argv, wdr::Options& opts, bool& help_requested)
             return false;
         }
     }
+    return true;
+}
+
+}  // namespace
+
