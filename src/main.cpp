@@ -72,3 +72,7 @@ bool parse_args(int argc, char** argv, wdr::Options& opts, bool& help_requested)
 
 }  // namespace
 
+void wdr::print_help() {
+    std::cout
+        << "wdr-cli - offline wallet.dat page recovery and decryption audit tool\n\n"
+        << "Usage:\n"
