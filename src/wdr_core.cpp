@@ -76,3 +76,8 @@ std::string sha256_hex(const std::uint8_t* data, std::size_t size) {
             const std::uint32_t t1 = h + s1 + ch + K[static_cast<std::size_t>(i)] + w[static_cast<std::size_t>(i)];
             const std::uint32_t s0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
             const std::uint32_t maj = (a & b) ^ (a & c) ^ (b & c);
+            const std::uint32_t t2 = s0 + maj;
+            h = g;
+            g = f;
+            f = e;
+            e = d + t1;
