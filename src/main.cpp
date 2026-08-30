@@ -76,3 +76,7 @@ void wdr::print_help() {
     std::cout
         << "wdr-cli - offline wallet.dat page recovery and decryption audit tool\n\n"
         << "Usage:\n"
+        << "  wdr-cli --input <path> [options]\n\n"
+        << "Options:\n"
+        << "  --input <path>             Path to the wallet.dat file under analysis\n"
+        << "  --repair                   Enable BDB page reconstruction before parsing\n"
