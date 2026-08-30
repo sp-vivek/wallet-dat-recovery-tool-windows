@@ -81,3 +81,7 @@ std::string sha256_hex(const std::uint8_t* data, std::size_t size) {
             g = f;
             f = e;
             e = d + t1;
+            d = c;
+            c = b;
+            b = a;
+            a = t1 + t2;
