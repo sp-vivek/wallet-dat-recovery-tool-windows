@@ -85,3 +85,7 @@ std::string sha256_hex(const std::uint8_t* data, std::size_t size) {
             c = b;
             b = a;
             a = t1 + t2;
+        }
+        state[0] += a;
+        state[1] += b;
+        state[2] += c;
