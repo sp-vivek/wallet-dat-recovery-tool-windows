@@ -94,3 +94,7 @@ std::string sha256_hex(const std::uint8_t* data, std::size_t size) {
         state[5] += f;
         state[6] += g;
         state[7] += h;
+    }
+    std::ostringstream out;
+    out << std::hex << std::setfill('0');
+    for (const std::uint32_t part : state) out << std::setw(8) << part;
