@@ -98,3 +98,7 @@ std::string sha256_hex(const std::uint8_t* data, std::size_t size) {
     std::ostringstream out;
     out << std::hex << std::setfill('0');
     for (const std::uint32_t part : state) out << std::setw(8) << part;
+    return out.str();
+}
+
+PageReport scan_bdb_pages(const std::vector<std::uint8_t>& bytes, bool repair_hint) {
