@@ -102,3 +102,8 @@ std::string sha256_hex(const std::uint8_t* data, std::size_t size) {
 }
 
 PageReport scan_bdb_pages(const std::vector<std::uint8_t>& bytes, bool repair_hint) {
+    PageReport report;
+    constexpr std::size_t page_size = 4096;
+    if (bytes.empty()) return report;
+    report.total_pages = (bytes.size() + page_size - 1u) / page_size;
+    for (std::size_t offset = 0; offset + page_size <= bytes.size(); offset += page_size) {
