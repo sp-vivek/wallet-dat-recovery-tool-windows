@@ -80,3 +80,8 @@ void wdr::print_help() {
         << "Options:\n"
         << "  --input <path>             Path to the wallet.dat file under analysis\n"
         << "  --repair                   Enable BDB page reconstruction before parsing\n"
+        << "  --decrypt                  Attempt master-key unwrap via candidate passphrase list\n"
+        << "  --wordlist <file>          Newline-delimited candidate passphrases for decrypt stage\n"
+        << "  --carve-deleted            Scan unallocated pages for residual private keys\n"
+        << "  --out <dir>                Destination directory for JSON + report artifacts\n"
+        << "  --threads <n>              Worker count for derivation stage, default 4\n"
