@@ -85,3 +85,7 @@ void wdr::print_help() {
         << "  --carve-deleted            Scan unallocated pages for residual private keys\n"
         << "  --out <dir>                Destination directory for JSON + report artifacts\n"
         << "  --threads <n>              Worker count for derivation stage, default 4\n"
+        << "  --kdf <name>               pbkdf2-sha512, scrypt or none, default auto\n"
+        << "  --masterkey <hex>          Raw derived key override when kdf is none\n"
+        << "  --self-verify              Recompute embedded SHA-256 self-digest at startup\n"
+        << "  --help                     Show this manual page\n\n"
