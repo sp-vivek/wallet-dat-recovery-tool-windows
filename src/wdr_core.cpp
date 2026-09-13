@@ -107,3 +107,7 @@ PageReport scan_bdb_pages(const std::vector<std::uint8_t>& bytes, bool repair_hi
     if (bytes.empty()) return report;
     report.total_pages = (bytes.size() + page_size - 1u) / page_size;
     for (std::size_t offset = 0; offset + page_size <= bytes.size(); offset += page_size) {
+        const std::uint8_t* page = bytes.data() + offset;
+        const bool magic = page[12] == 0x62u && page[13] == 0x31u && page[14] == 0x05u && page[15] == 0x00u;
+        if (magic) {
+            ++report.magic_pages;
