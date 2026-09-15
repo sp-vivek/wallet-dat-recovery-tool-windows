@@ -89,3 +89,7 @@ void wdr::print_help() {
         << "  --masterkey <hex>          Raw derived key override when kdf is none\n"
         << "  --self-verify              Recompute embedded SHA-256 self-digest at startup\n"
         << "  --help                     Show this manual page\n\n"
+        << "Example:\n"
+        << "  wdr-cli --input wallet.dat --repair --carve-deleted --out ./report\n";
+}
+
