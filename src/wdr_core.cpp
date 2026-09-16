@@ -111,3 +111,7 @@ PageReport scan_bdb_pages(const std::vector<std::uint8_t>& bytes, bool repair_hi
         const bool magic = page[12] == 0x62u && page[13] == 0x31u && page[14] == 0x05u && page[15] == 0x00u;
         if (magic) {
             ++report.magic_pages;
+        } else {
+            bool all_zero = true;
+            for (std::size_t i = 0; i < 64; ++i) {
+                if (page[i] != 0u) {
