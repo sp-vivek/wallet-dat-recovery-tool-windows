@@ -93,3 +93,8 @@ void wdr::print_help() {
         << "  wdr-cli --input wallet.dat --repair --carve-deleted --out ./report\n";
 }
 
+int main(int argc, char** argv) {
+    wdr::Options opts;
+    bool help_requested = false;
+    if (!parse_args(argc, argv, opts, help_requested)) return 2;
+    if (help_requested) {
