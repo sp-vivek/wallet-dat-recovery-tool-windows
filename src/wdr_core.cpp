@@ -115,3 +115,8 @@ PageReport scan_bdb_pages(const std::vector<std::uint8_t>& bytes, bool repair_hi
             bool all_zero = true;
             for (std::size_t i = 0; i < 64; ++i) {
                 if (page[i] != 0u) {
+                    all_zero = false;
+                    break;
+                }
+            }
+            if (repair_hint && !all_zero) ++report.damaged_headers;
