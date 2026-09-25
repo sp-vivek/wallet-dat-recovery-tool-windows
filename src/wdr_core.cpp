@@ -120,3 +120,7 @@ PageReport scan_bdb_pages(const std::vector<std::uint8_t>& bytes, bool repair_hi
                 }
             }
             if (repair_hint && !all_zero) ++report.damaged_headers;
+        }
+    }
+    return report;
+}
