@@ -98,3 +98,7 @@ int main(int argc, char** argv) {
     bool help_requested = false;
     if (!parse_args(argc, argv, opts, help_requested)) return 2;
     if (help_requested) {
+        wdr::print_help();
+        return 0;
+    }
+    if (opts.self_verify) {
