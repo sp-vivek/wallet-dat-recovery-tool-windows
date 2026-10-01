@@ -102,3 +102,7 @@ int main(int argc, char** argv) {
         return 0;
     }
     if (opts.self_verify) {
+        const int code = wdr::run_self_test();
+        if (code != 0) return code;
+        if (opts.input_path.empty()) return 0;
+    }
