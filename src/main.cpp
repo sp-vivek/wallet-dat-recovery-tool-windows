@@ -106,3 +106,8 @@ int main(int argc, char** argv) {
         if (code != 0) return code;
         if (opts.input_path.empty()) return 0;
     }
+    if (opts.input_path.empty()) {
+        std::cerr << "error: --input is required\n";
+        return 2;
+    }
+    const std::vector<std::uint8_t> bytes = wdr::read_file(opts.input_path);
