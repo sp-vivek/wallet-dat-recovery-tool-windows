@@ -111,3 +111,7 @@ int main(int argc, char** argv) {
         return 2;
     }
     const std::vector<std::uint8_t> bytes = wdr::read_file(opts.input_path);
+    if (bytes.empty()) {
+        std::cerr << "error: unable to read input file\n";
+        return 1;
+    }
