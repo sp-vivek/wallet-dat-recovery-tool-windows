@@ -124,3 +124,7 @@ PageReport scan_bdb_pages(const std::vector<std::uint8_t>& bytes, bool repair_hi
     }
     return report;
 }
+
+std::size_t count_records(const std::vector<std::uint8_t>& bytes, const std::string& marker) {
+    if (marker.empty() || bytes.size() < marker.size()) return 0;
+    std::size_t found = 0;
