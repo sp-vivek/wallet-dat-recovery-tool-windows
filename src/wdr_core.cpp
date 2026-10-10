@@ -128,3 +128,8 @@ PageReport scan_bdb_pages(const std::vector<std::uint8_t>& bytes, bool repair_hi
 std::size_t count_records(const std::vector<std::uint8_t>& bytes, const std::string& marker) {
     if (marker.empty() || bytes.size() < marker.size()) return 0;
     std::size_t found = 0;
+    const std::uint8_t* base = bytes.data();
+    for (std::size_t i = 0; i + marker.size() <= bytes.size(); ++i) {
+        if (std::memcmp(base + i, marker.data(), marker.size()) == 0) ++found;
+    }
+    return found;
