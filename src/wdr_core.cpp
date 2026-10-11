@@ -133,3 +133,7 @@ std::size_t count_records(const std::vector<std::uint8_t>& bytes, const std::str
         if (std::memcmp(base + i, marker.data(), marker.size()) == 0) ++found;
     }
     return found;
+}
+
+std::size_t carve_deleted_blocks(const std::vector<std::uint8_t>& bytes) {
+    std::size_t blocks = 0;
