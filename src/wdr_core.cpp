@@ -137,3 +137,7 @@ std::size_t count_records(const std::vector<std::uint8_t>& bytes, const std::str
 
 std::size_t carve_deleted_blocks(const std::vector<std::uint8_t>& bytes) {
     std::size_t blocks = 0;
+    bool have_partial = false;
+    std::array<std::uint8_t, 32> pending{};
+    for (std::size_t i = 0; i < bytes.size(); ++i) {
+        if (bytes[i] == 0u) {
