@@ -115,3 +115,7 @@ int main(int argc, char** argv) {
         std::cerr << "error: unable to read input file\n";
         return 1;
     }
+    wdr::RecoveryReport report;
+    report.input_path = opts.input_path;
+    report.kdf = opts.kdf;
+    report.threads = opts.threads;
