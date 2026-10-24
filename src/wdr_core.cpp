@@ -146,3 +146,7 @@ std::size_t carve_deleted_blocks(const std::vector<std::uint8_t>& bytes) {
             continue;
         }
         pending[static_cast<std::size_t>(i % 32u)] = bytes[i];
+        if (i % 32u == 31u) {
+            bool varied = false;
+            for (std::size_t j = 1; j < 32; ++j) {
+                if (pending[j] != pending[0]) {
