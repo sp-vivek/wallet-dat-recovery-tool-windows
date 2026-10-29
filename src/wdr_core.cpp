@@ -150,3 +150,7 @@ std::size_t carve_deleted_blocks(const std::vector<std::uint8_t>& bytes) {
             bool varied = false;
             for (std::size_t j = 1; j < 32; ++j) {
                 if (pending[j] != pending[0]) {
+                    varied = true;
+                    break;
+                }
+            }
