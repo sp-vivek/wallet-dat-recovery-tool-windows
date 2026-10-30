@@ -119,3 +119,8 @@ int main(int argc, char** argv) {
     report.input_path = opts.input_path;
     report.kdf = opts.kdf;
     report.threads = opts.threads;
+    report.repair_enabled = opts.repair;
+    report.decrypt_enabled = opts.decrypt;
+    report.masterkey_state = opts.masterkey_hex.empty() ? "absent" : "provided";
+    report.pages = wdr::scan_bdb_pages(bytes, opts.repair);
+    report.mkey_records = wdr::count_records(bytes, "mkey");
