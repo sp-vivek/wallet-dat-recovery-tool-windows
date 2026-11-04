@@ -154,3 +154,8 @@ std::size_t carve_deleted_blocks(const std::vector<std::uint8_t>& bytes) {
                     break;
                 }
             }
+            if (varied) ++blocks;
+            have_partial = true;
+        }
+    }
+    (void)have_partial;
