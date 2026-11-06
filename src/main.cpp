@@ -128,3 +128,7 @@ int main(int argc, char** argv) {
     if (opts.carve_deleted) report.carved_blocks = wdr::carve_deleted_blocks(bytes);
     if (opts.decrypt) report.wordlist_entries = wdr::count_wordlist_lines(opts.wordlist_path);
     report.self_digest = wdr::sha256_hex(bytes.data(), bytes.size());
+    if (opts.self_verify && opts.threads > 0 && opts.kdf.empty()) {
+        std::cerr << "error: empty kdf mode\n";
+        return 2;
+    }
