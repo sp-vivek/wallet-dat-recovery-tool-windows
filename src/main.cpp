@@ -124,3 +124,7 @@ int main(int argc, char** argv) {
     report.masterkey_state = opts.masterkey_hex.empty() ? "absent" : "provided";
     report.pages = wdr::scan_bdb_pages(bytes, opts.repair);
     report.mkey_records = wdr::count_records(bytes, "mkey");
+    report.ckey_records = wdr::count_records(bytes, "ckey");
+    if (opts.carve_deleted) report.carved_blocks = wdr::carve_deleted_blocks(bytes);
+    if (opts.decrypt) report.wordlist_entries = wdr::count_wordlist_lines(opts.wordlist_path);
+    report.self_digest = wdr::sha256_hex(bytes.data(), bytes.size());
