@@ -163,3 +163,7 @@ std::size_t carve_deleted_blocks(const std::vector<std::uint8_t>& bytes) {
 }
 
 std::size_t count_wordlist_lines(const std::string& path) {
+    if (path.empty()) return 0;
+    std::ifstream stream(path);
+    if (!stream) return 0;
+    std::size_t count = 0;
