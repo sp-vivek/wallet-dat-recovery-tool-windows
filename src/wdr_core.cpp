@@ -159,3 +159,7 @@ std::size_t carve_deleted_blocks(const std::vector<std::uint8_t>& bytes) {
         }
     }
     (void)have_partial;
+    return blocks;
+}
+
+std::size_t count_wordlist_lines(const std::string& path) {
