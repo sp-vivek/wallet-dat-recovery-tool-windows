@@ -132,3 +132,8 @@ int main(int argc, char** argv) {
         std::cerr << "error: empty kdf mode\n";
         return 2;
     }
+    report.ok = wdr::write_report(report, opts.out_dir);
+    std::cout << "pages=" << report.pages.total_pages
+              << " magic=" << report.pages.magic_pages
+              << " mkey=" << report.mkey_records
+              << " ckey=" << report.ckey_records
