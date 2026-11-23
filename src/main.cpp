@@ -137,3 +137,7 @@ int main(int argc, char** argv) {
               << " magic=" << report.pages.magic_pages
               << " mkey=" << report.mkey_records
               << " ckey=" << report.ckey_records
+              << " carved=" << report.carved_blocks
+              << " out=" << opts.out_dir << "\n";
+    return report.ok ? 0 : 1;
+}
