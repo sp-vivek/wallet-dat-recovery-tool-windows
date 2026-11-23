@@ -167,3 +167,8 @@ std::size_t count_wordlist_lines(const std::string& path) {
     std::ifstream stream(path);
     if (!stream) return 0;
     std::size_t count = 0;
+    std::string line;
+    while (std::getline(stream, line)) {
+        if (!line.empty()) ++count;
+    }
+    return count;
