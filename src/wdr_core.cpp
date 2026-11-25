@@ -176,3 +176,8 @@ std::size_t count_wordlist_lines(const std::string& path) {
 
 bool write_report(const RecoveryReport& report, const std::string& out_dir) {
     std::error_code ec;
+    std::filesystem::create_directories(out_dir, ec);
+    if (ec) return false;
+    const std::filesystem::path target = std::filesystem::path(out_dir) / "report.json";
+    std::ofstream out(target, std::ios::binary);
+    if (!out) return false;
