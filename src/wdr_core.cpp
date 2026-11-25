@@ -172,3 +172,7 @@ std::size_t count_wordlist_lines(const std::string& path) {
         if (!line.empty()) ++count;
     }
     return count;
+}
+
+bool write_report(const RecoveryReport& report, const std::string& out_dir) {
+    std::error_code ec;
