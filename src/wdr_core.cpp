@@ -185,3 +185,7 @@ bool write_report(const RecoveryReport& report, const std::string& out_dir) {
         << "  \"input_path\": \"" << report.input_path << "\",\n"
         << "  \"kdf\": \"" << report.kdf << "\",\n"
         << "  \"masterkey_state\": \"" << report.masterkey_state << "\",\n"
+        << "  \"self_digest\": \"" << report.self_digest << "\",\n"
+        << "  \"threads\": " << report.threads << ",\n"
+        << "  \"total_pages\": " << report.pages.total_pages << ",\n"
+        << "  \"magic_pages\": " << report.pages.magic_pages << ",\n"
