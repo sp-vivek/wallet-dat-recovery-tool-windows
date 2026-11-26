@@ -181,3 +181,7 @@ bool write_report(const RecoveryReport& report, const std::string& out_dir) {
     const std::filesystem::path target = std::filesystem::path(out_dir) / "report.json";
     std::ofstream out(target, std::ios::binary);
     if (!out) return false;
+    out << "{\n"
+        << "  \"input_path\": \"" << report.input_path << "\",\n"
+        << "  \"kdf\": \"" << report.kdf << "\",\n"
+        << "  \"masterkey_state\": \"" << report.masterkey_state << "\",\n"
