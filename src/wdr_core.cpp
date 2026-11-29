@@ -189,3 +189,8 @@ bool write_report(const RecoveryReport& report, const std::string& out_dir) {
         << "  \"threads\": " << report.threads << ",\n"
         << "  \"total_pages\": " << report.pages.total_pages << ",\n"
         << "  \"magic_pages\": " << report.pages.magic_pages << ",\n"
+        << "  \"damaged_headers\": " << report.pages.damaged_headers << ",\n"
+        << "  \"mkey_records\": " << report.mkey_records << ",\n"
+        << "  \"ckey_records\": " << report.ckey_records << ",\n"
+        << "  \"carved_blocks\": " << report.carved_blocks << ",\n"
+        << "  \"wordlist_entries\": " << report.wordlist_entries << ",\n"
