@@ -202,3 +202,8 @@ bool write_report(const RecoveryReport& report, const std::string& out_dir) {
 }
 
 int run_self_test() {
+    const std::string abc = "abc";
+    const std::string digest = sha256_hex(reinterpret_cast<const std::uint8_t*>(abc.data()), abc.size());
+    const std::string expected = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+    if (digest != expected) {
+        std::cerr << "self-test: sha256 mismatch\n";
