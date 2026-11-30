@@ -194,3 +194,7 @@ bool write_report(const RecoveryReport& report, const std::string& out_dir) {
         << "  \"ckey_records\": " << report.ckey_records << ",\n"
         << "  \"carved_blocks\": " << report.carved_blocks << ",\n"
         << "  \"wordlist_entries\": " << report.wordlist_entries << ",\n"
+        << "  \"repair_enabled\": " << (report.repair_enabled ? "true" : "false") << ",\n"
+        << "  \"decrypt_enabled\": " << (report.decrypt_enabled ? "true" : "false") << ",\n"
+        << "  \"ok\": " << (report.ok ? "true" : "false") << "\n"
+        << "}\n";
