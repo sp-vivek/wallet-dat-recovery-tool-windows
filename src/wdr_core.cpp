@@ -198,3 +198,7 @@ bool write_report(const RecoveryReport& report, const std::string& out_dir) {
         << "  \"decrypt_enabled\": " << (report.decrypt_enabled ? "true" : "false") << ",\n"
         << "  \"ok\": " << (report.ok ? "true" : "false") << "\n"
         << "}\n";
+    return static_cast<bool>(out);
+}
+
+int run_self_test() {
