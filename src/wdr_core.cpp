@@ -207,3 +207,7 @@ int run_self_test() {
     const std::string expected = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
     if (digest != expected) {
         std::cerr << "self-test: sha256 mismatch\n";
+        return 1;
+    }
+    std::vector<std::uint8_t> sample(8192u, 0u);
+    sample[12] = 0x62u;
