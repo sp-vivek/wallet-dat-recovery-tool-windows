@@ -211,3 +211,7 @@ int run_self_test() {
     }
     std::vector<std::uint8_t> sample(8192u, 0u);
     sample[12] = 0x62u;
+    sample[13] = 0x31u;
+    sample[14] = 0x05u;
+    sample[15] = 0x00u;
+    const std::string marker = "mkey";
