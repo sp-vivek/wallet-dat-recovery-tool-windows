@@ -215,3 +215,8 @@ int run_self_test() {
     sample[14] = 0x05u;
     sample[15] = 0x00u;
     const std::string marker = "mkey";
+    std::memcpy(sample.data() + 100u, marker.data(), marker.size());
+    const std::string marker2 = "ckey";
+    std::memcpy(sample.data() + 200u, marker2.data(), marker2.size());
+    for (std::size_t i = 0; i < 32u; ++i) sample[4096u + i] = static_cast<std::uint8_t>(i + 11u);
+    const PageReport pages = scan_bdb_pages(sample, true);
