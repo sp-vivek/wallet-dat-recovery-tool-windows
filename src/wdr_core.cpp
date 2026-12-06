@@ -220,3 +220,7 @@ int run_self_test() {
     std::memcpy(sample.data() + 200u, marker2.data(), marker2.size());
     for (std::size_t i = 0; i < 32u; ++i) sample[4096u + i] = static_cast<std::uint8_t>(i + 11u);
     const PageReport pages = scan_bdb_pages(sample, true);
+    if (pages.total_pages != 2u || pages.magic_pages != 1u) {
+        std::cerr << "self-test: page scan failed\n";
+        return 1;
+    }
