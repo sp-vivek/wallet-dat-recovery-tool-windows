@@ -224,3 +224,7 @@ int run_self_test() {
         std::cerr << "self-test: page scan failed\n";
         return 1;
     }
+    if (count_records(sample, "mkey") != 1u || count_records(sample, "ckey") != 1u) {
+        std::cerr << "self-test: record count failed\n";
+        return 1;
+    }
