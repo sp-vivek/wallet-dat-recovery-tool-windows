@@ -228,3 +228,8 @@ int run_self_test() {
         std::cerr << "self-test: record count failed\n";
         return 1;
     }
+    if (carve_deleted_blocks(sample) == 0u) {
+        std::cerr << "self-test: carver failed\n";
+        return 1;
+    }
+    std::cout << "self-test: ok (sha256=verified, pages=2, mkey=1, ckey=1)\n";
