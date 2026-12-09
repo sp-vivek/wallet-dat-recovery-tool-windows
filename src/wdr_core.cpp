@@ -233,3 +233,7 @@ int run_self_test() {
         return 1;
     }
     std::cout << "self-test: ok (sha256=verified, pages=2, mkey=1, ckey=1)\n";
+    return 0;
+}
+
+}  // namespace wdr
