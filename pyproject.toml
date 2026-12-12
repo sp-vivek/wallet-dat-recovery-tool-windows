@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wallet-dat-recovery"
+version = "1.0.0"
+description = "Offline Bitcoin wallet.dat recovery and repair tool for Windows"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "wallet-dat contributors" }]
+keywords = [
+  "wallet dat recovery",
+  "wallet.dat recovery",
+  "bitcoin wallet repair",
+]
+
+[project.scripts]
+wallet-dat-recovery = "app.main:main"
+
+[tool.setuptools]
+packages = ["app"]
